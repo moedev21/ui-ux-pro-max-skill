@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitzy's Sweet &amp; Treat Towers | Free vending towers for East Lancashire businesses</title>
+<meta name="description" content="Sweet, toy and doggy-treat vending towers for pubs, cafés and shops in Hyndburn, Blackburn, Darwen and Rawtenstall. Free installation, restocked every fortnight, commission paid every two weeks. Call Paul on 07950 589151.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1F3FBF;      /* Fitzy blue, from Paul's posters */
+    --ink:#0B1A55;       /* deep navy for text and footer */
+    --sun:#FFC93C;       /* sherbet yellow */
+    --pop:#E5372B;       /* poster red */
+    --sky:#E6EEFF;       /* pale sky, the light background */
+    --white:#FFFFFF;
+    --display:"Bowlby One", "Arial Black", system-ui, sans-serif;
+    --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap:1180px;
+    --radius-lg:28px;
+    --radius-sm:12px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  .wrap{width:min(100% - 2.5rem, var(--wrap));margin-inline:auto}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--sun);color:var(--ink);padding:.6rem 1rem;border-radius:8px;z-index:100;font-weight:700}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+  .on-light :focus-visible, .light :focus-visible{outline-color:var(--blue)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:.8rem 1.4rem;border-radius:999px;font-weight:800;font-size:1.05rem;text-decoration:none;cursor:pointer;border:3px solid transparent;transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-sun{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+  .btn-sun:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+  .btn-sun:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+  .btn-line{border-color:currentColor;color:var(--white)}
+  .btn-line:hover{background:rgba(255,255,255,.12)}
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover,.btn:active{transform:none}}
+
+  /* Header */
+  .site-head{position:sticky;top:0;z-index:50;background:var(--blue);color:var(--white);border-bottom:3px solid var(--ink)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+  .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+  .brand b{font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--sun)}
+  .brand span{font-weight:700;font-size:.85rem;letter-spacing:.01em}
+  .nav{display:flex;align-items:center;gap:1.6rem}
+  .nav a.link{text-decoration:none;font-weight:700}
+  .nav a.link:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--sun)}
+  .site-head .btn{min-height:44px;padding:.5rem 1.1rem;font-size:.95rem;box-shadow:0 4px 0 var(--ink)}
+  @media (max-width:860px){.nav a.link{display:none}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:var(--blue);color:var(--white);isolation:isolate}
+  .hero::before{ /* comic sunburst, from Paul's poster artwork */
+    content:"";position:absolute;inset:-40%;z-index:-1;
+    background:repeating-conic-gradient(from 0deg at 72% 46%, rgba(255,255,255,.07) 0deg 9deg, transparent 9deg 18deg);
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:2rem;padding-block:4.5rem 0}
+  .hero h1{font-size:clamp(2.7rem, 6.4vw, 5.4rem);color:var(--sun);text-shadow:0 5px 0 var(--ink);max-width:12ch}
+  .hero .lede{margin-top:1.4rem;font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:34rem;font-weight:500}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+  .hero .note{margin-top:1.1rem;font-size:.95rem;opacity:.9}
+  .tower-stage{position:relative;align-self:end;justify-self:center;width:min(100%,330px)}
+  .tower-stage svg{width:100%;height:auto;overflow:visible}
+  .sticker{position:absolute;top:22%;left:-18%;width:132px;height:132px;border-radius:50%;background:var(--pop);color:var(--white);display:grid;place-content:center;text-align:center;font-family:var(--display);font-size:1.05rem;line-height:1.05;transform:rotate(-12deg);border:4px solid var(--white);box-shadow:0 6px 0 var(--ink)}
+  .sticker small{display:block;font-family:var(--body);font-weight:800;font-size:.8rem;margin-top:.2rem}
+  .dial{cursor:pointer}
+  .dial:focus-visible{outline:none}
+  .dial:focus-visible .dial-ring{stroke:var(--sun);stroke-width:5}
+  .tower-hint{text-align:center;font-weight:700;font-size:.9rem;margin:.4rem 0 1.2rem;opacity:.9}
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:3rem}
+    .tower-stage{width:min(72%,270px)}
+    .sticker{left:-24%;width:112px;height:112px;font-size:.92rem}
+  }
+
+  /* Promise strip */
+  .promise{background:var(--sun);border-block:3px solid var(--ink)}
+  .promise ul{list-style:none;margin:0;padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem}
+  .promise li{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem}
+  .promise svg{width:26px;height:26px;flex:none}
+
+  section{padding-block:clamp(4rem,8vw,6.5rem)}
+  .sec-head{max-width:40rem;margin-bottom:2.8rem}
+  .sec-head h2{font-size:clamp(2.1rem,4.4vw,3.4rem);color:var(--blue)}
+  .sec-head p{margin-top:1rem;font-size:1.15rem}
+
+  /* Towers: three "tower" panels with domed tops, each its own colour */
+  .towers{background:var(--sky)}
+  .tower-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;align-items:end}
+  .t-panel{position:relative;border:3px solid var(--ink);border-radius:180px 180px var(--radius-lg) var(--radius-lg);padding:2.4rem 1.8rem 2rem;box-shadow:0 8px 0 var(--ink);display:flex;flex-direction:column;gap:.9rem}
+  .t-panel h3{font-size:1.75rem}
+  .t-panel .art{width:150px;height:150px;margin:0 auto .4rem}
+  .t-sweet{background:var(--sun);min-height:390px}
+  .t-toy{background:var(--pop);color:var(--white);min-height:440px}
+  .t-dog{background:var(--blue);color:var(--white);min-height:390px}
+  .price{align-self:flex-start;display:inline-flex;align-items:baseline;gap:.35rem;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:.25rem .9rem;font-weight:800}
+  .price b{font-family:var(--display);font-weight:400;font-size:1.5rem}
+  @media (max-width:900px){.tower-grid{grid-template-columns:1fr;max-width:440px;margin-inline:auto}.t-panel{min-height:0!important}}
+
+  /* How it works (a real sequence, so numbered) */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:step;position:relative}
+  .steps::before{content:"";position:absolute;top:34px;left:8%;right:8%;border-top:4px dotted var(--blue);z-index:0}
+  .steps li{position:relative;z-index:1;counter-increment:step}
+  .steps li::before{content:counter(step);display:grid;place-content:center;width:68px;height:68px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);font-family:var(--display);font-size:1.9rem;margin-bottom:1.2rem;box-shadow:0 4px 0 var(--ink)}
+  .steps h3{font-size:1.45rem;color:var(--blue);margin-bottom:.5rem}
+  @media (max-width:820px){.steps{grid-template-columns:1fr}.steps::before{top:0;bottom:0;left:33px;right:auto;border-top:0;border-left:4px dotted var(--blue)}}
+
+  /* Doggy treats feature */
+  .dogs{background:var(--ink);color:var(--white);overflow:hidden}
+  .dogs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .dogs h2{font-size:clamp(2.1rem,4.4vw,3.4rem);color:var(--sun)}
+  .dogs p{margin-top:1rem;font-size:1.15rem;max-width:32rem}
+  .dogs .price{margin-top:1.6rem}
+  .dog-stack{position:relative;height:440px}
+  .dog-stack figure{position:absolute;margin:0;width:50%;border:6px solid var(--white);border-radius:var(--radius-sm);overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+  .dog-stack img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .dog-stack figure:nth-child(1){left:0;top:30px;transform:rotate(-6deg)}
+  .dog-stack figure:nth-child(2){right:0;top:0;transform:rotate(5deg)}
+  .dog-stack figure:nth-child(3){left:25%;bottom:0;transform:rotate(-1deg);z-index:2}
+  @media (max-width:860px){.dogs .wrap{grid-template-columns:1fr}.dog-stack{height:360px;max-width:420px}}
+
+  /* Out and about */
+  .gallery{display:grid;grid-template-columns:1.2fr 1fr;gap:1.4rem}
+  .gallery figure{margin:0}
+  .gallery img{width:100%;aspect-ratio:490/403;max-height:440px;object-fit:cover;border-radius:var(--radius-lg);border:3px solid var(--ink)}
+  .gallery figcaption{margin-top:.6rem;font-weight:700;font-size:.95rem}
+  @media (max-width:720px){.gallery{grid-template-columns:1fr}}
+
+  /* Areas */
+  .areas{background:var(--sky)}
+  .areas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.8rem}
+  .chips li{background:var(--blue);color:var(--white);font-weight:800;font-size:1.15rem;padding:.7rem 1.3rem;border-radius:999px;border:3px solid var(--ink)}
+  .chips.venues li{background:var(--white);color:var(--ink);font-size:1rem;padding:.55rem 1.05rem}
+  .areas h3{font-size:1.5rem;color:var(--blue);margin-bottom:1rem}
+  .areas .aside{margin-top:1.2rem}
+  @media (max-width:820px){.areas .wrap{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{max-width:780px}
+  .faq details{border-bottom:3px solid var(--ink);padding:1.2rem 0}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:800;font-size:1.2rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--display);font-size:1.8rem;color:var(--pop);line-height:1;transition:transform .2s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{margin-top:.7rem;max-width:62ch}
+
+  /* Final call */
+  .call{background:var(--pop);color:var(--white);text-align:center;border-top:3px solid var(--ink)}
+  .call h2{font-size:clamp(2.2rem,5vw,3.8rem);text-shadow:0 4px 0 var(--ink)}
+  .call p{margin-top:1rem;font-size:1.2rem}
+  .big-number{display:inline-block;margin-top:2rem;background:var(--sun);color:var(--ink);font-family:var(--display);font-size:clamp(2.2rem,7vw,4.6rem);line-height:1;padding:1.2rem 2rem;border-radius:var(--radius-lg);border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);text-decoration:none;transition:transform .18s ease, box-shadow .18s ease}
+  .big-number:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--ink)}
+  .call .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+
+  footer{background:var(--ink);color:var(--white);padding:2.4rem 0 6rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+  footer a{font-weight:700}
+
+  /* Mobile call bar */
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:.6rem;padding:.7rem;background:var(--blue);border-top:3px solid var(--ink)}
+  .callbar .btn{flex:1;justify-content:center;min-height:48px;box-shadow:none}
+  @media (max-width:720px){.callbar{display:flex}}
+  @media (min-width:721px){footer{padding-bottom:2.4rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Fitzy's Sweet and Treat Towers, home">
+      <b>Fitzy's</b><span>Sweet &amp; Treat Towers</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="#towers">Our towers</a>
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#areas">Where we cover</a>
+      <a class="link" href="#faq">Questions</a>
+      <a class="btn btn-sun" href="tel:07950589151">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        Call Paul
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title" style="padding-block:0">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title">A little treat makes everyone smile.</h1>
+        <p class="lede">We put sweet, toy and doggy-treat vending towers into pubs, cafés and shops across East Lancashire. We install them for free, keep them topped up, and pay you commission every two weeks.</p>
+        <div class="ctas">
+          <a class="btn btn-sun" href="tel:07950589151">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Call Paul on 07950 589151
+          </a>
+          <a class="btn btn-line" href="sms:07950589151?&body=Hi%20Paul%2C%20I'd%20like%20to%20know%20more%20about%20a%20free%20treat%20tower%20for%20my%20business.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Send Paul a text
+          </a>
+        </div>
+        <p class="note">Covering Hyndburn, Blackburn, Darwen and Rawtenstall.</p>
+      </div>
+
+      <div class="tower-stage">
+        <div class="sticker" aria-hidden="true">Free<br>install<small>for businesses</small></div>
+        <svg id="tower" viewBox="0 0 272 640" role="img" aria-labelledby="tower-title">
+          <title id="tower-title">Illustration of a Fitzy's sweet vending tower full of coloured capsules</title>
+          <defs>
+            <linearGradient id="chrome" x1="0" x2="1">
+              <stop offset="0" stop-color="#8E9BB8"/><stop offset=".35" stop-color="#F4F7FF"/><stop offset=".6" stop-color="#C5CEE2"/><stop offset="1" stop-color="#7C89A8"/>
+            </linearGradient>
+            <linearGradient id="glass" x1="0" x2="1">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".30"/><stop offset=".25" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset=".8" stop-color="#FFFFFF" stop-opacity=".04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".22"/>
+            </linearGradient>
+            <clipPath id="glassclip"><rect x="62" y="70" width="148" height="306" rx="14"/></clipPath>
+          </defs>
+          <!-- top cap -->
+          <rect x="52" y="34" width="168" height="40" rx="14" fill="url(#chrome)" stroke="#0B1A55" stroke-width="4"/>
+          <rect x="52" y="54" width="168" height="14" fill="#E5372B" stroke="#0B1A55" stroke-width="4"/>
+          <!-- glass column with capsules -->
+          <rect x="62" y="70" width="148" height="306" rx="14" fill="#16308F" stroke="#0B1A55" stroke-width="4"/>
+          <g clip-path="url(#glassclip)" id="caps">
+            <g class="cap"><circle cx="82" cy="356" r="15" fill="#2E5BFF"/><circle cx="77" cy="351" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="114" cy="356" r="15" fill="#E5372B"/><circle cx="109" cy="351" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="146" cy="356" r="15" fill="#FF7AB6"/><circle cx="141" cy="351" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="178" cy="356" r="15" fill="#FF8A1F"/><circle cx="173" cy="351" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="90" cy="326" r="15" fill="#FFC93C"/><circle cx="85" cy="321" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="122" cy="326" r="15" fill="#FFC93C"/><circle cx="117" cy="321" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="154" cy="326" r="15" fill="#8E5CFF"/><circle cx="149" cy="321" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="186" cy="326" r="15" fill="#3BC47A"/><circle cx="181" cy="321" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="82" cy="296" r="15" fill="#FFC93C"/><circle cx="77" cy="291" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="114" cy="296" r="15" fill="#2E5BFF"/><circle cx="109" cy="291" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="146" cy="296" r="15" fill="#3BC47A"/><circle cx="141" cy="291" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="178" cy="296" r="15" fill="#FFC93C"/><circle cx="173" cy="291" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="90" cy="266" r="15" fill="#3BC47A"/><circle cx="85" cy="261" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="122" cy="266" r="15" fill="#E5372B"/><circle cx="117" cy="261" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="154" cy="266" r="15" fill="#FFC93C"/><circle cx="149" cy="261" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="186" cy="266" r="15" fill="#FFC93C"/><circle cx="181" cy="261" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="82" cy="236" r="15" fill="#FF7AB6"/><circle cx="77" cy="231" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="114" cy="236" r="15" fill="#FF7AB6"/><circle cx="109" cy="231" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="146" cy="236" r="15" fill="#FFC93C"/><circle cx="141" cy="231" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="178" cy="236" r="15" fill="#E5372B"/><circle cx="173" cy="231" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="90" cy="206" r="15" fill="#FFC93C"/><circle cx="85" cy="201" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="122" cy="206" r="15" fill="#3BC47A"/><circle cx="117" cy="201" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="154" cy="206" r="15" fill="#FF7AB6"/><circle cx="149" cy="201" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="186" cy="206" r="15" fill="#FFC93C"/><circle cx="181" cy="201" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="82" cy="176" r="15" fill="#8E5CFF"/><circle cx="77" cy="171" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="114" cy="176" r="15" fill="#3BC47A"/><circle cx="109" cy="171" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="146" cy="176" r="15" fill="#FFC93C"/><circle cx="141" cy="171" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="178" cy="176" r="15" fill="#E5372B"/><circle cx="173" cy="171" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="90" cy="146" r="15" fill="#FF8A1F"/><circle cx="85" cy="141" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="122" cy="146" r="15" fill="#FF8A1F"/><circle cx="117" cy="141" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="154" cy="146" r="15" fill="#3BC47A"/><circle cx="149" cy="141" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="186" cy="146" r="15" fill="#FFC93C"/><circle cx="181" cy="141" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="82" cy="116" r="15" fill="#3BC47A"/><circle cx="77" cy="111" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="114" cy="116" r="15" fill="#3BC47A"/><circle cx="109" cy="111" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="146" cy="116" r="15" fill="#FF7AB6"/><circle cx="141" cy="111" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="178" cy="116" r="15" fill="#FFC93C"/><circle cx="173" cy="111" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="90" cy="86" r="15" fill="#E5372B"/><circle cx="85" cy="81" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="122" cy="86" r="15" fill="#FFC93C"/><circle cx="117" cy="81" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="154" cy="86" r="15" fill="#3BC47A"/><circle cx="149" cy="81" r="4" fill="#fff" opacity=".55"/></g>
+            <g class="cap"><circle cx="186" cy="86" r="15" fill="#8E5CFF"/><circle cx="181" cy="81" r="4" fill="#fff" opacity=".55"/></g>
+          </g>
+          <rect x="62" y="70" width="148" height="306" rx="14" fill="url(#glass)" stroke="#0B1A55" stroke-width="4"/>
+          <rect x="74" y="84" width="10" height="270" rx="5" fill="#fff" opacity=".35"/>
+          <!-- mechanism -->
+          <rect x="48" y="372" width="176" height="112" rx="18" fill="url(#chrome)" stroke="#0B1A55" stroke-width="4"/>
+          <rect x="60" y="386" width="152" height="22" rx="6" fill="#E5372B" stroke="#0B1A55" stroke-width="3"/>
+          <text x="136" y="402" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="13" fill="#fff">FITZY'S</text>
+          <g class="dial" id="dial" tabindex="0" role="button" aria-label="Turn the dial to drop a treat">
+            <circle class="dial-ring" cx="136" cy="442" r="26" fill="#FFC93C" stroke="#0B1A55" stroke-width="4"/>
+            <g id="dial-handle"><rect x="131" y="420" width="10" height="44" rx="5" fill="#0B1A55"/></g>
+          </g>
+          <!-- chute -->
+          <rect x="112" y="484" width="48" height="26" rx="6" fill="#0B1A55"/>
+          <!-- pole and base -->
+          <rect x="128" y="508" width="16" height="96" fill="#1A1F33"/>
+          <ellipse cx="136" cy="612" rx="78" ry="16" fill="#1A1F33"/>
+          <!-- dropped treat appears here -->
+          <g id="drop" opacity="0"><circle cx="136" cy="497" r="11" fill="#FF7AB6" stroke="#0B1A55" stroke-width="3"/></g>
+        </svg>
+        <p class="tower-hint" aria-hidden="true">Go on, give the dial a turn.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="promise">
+    <ul class="wrap">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free installation</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Restocked every fortnight</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Commission paid every 2 weeks</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Takes up hardly any floor space</li>
+    </ul>
+  </div>
+
+  <section class="towers" id="towers" aria-labelledby="towers-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="towers-title">Something for everyone</h2>
+        <p>Pick one tower or mix them up. Each one stands on a single pole, so it fits by the bar, the till or the door.</p>
+      </div>
+      <div class="tower-grid">
+        <article class="t-panel t-sweet">
+          <svg class="art" viewBox="0 0 150 150" aria-hidden="true">
+            <circle cx="52" cy="62" r="26" fill="#E5372B" stroke="#0B1A55" stroke-width="4"/><circle cx="98" cy="58" r="24" fill="#2E5BFF" stroke="#0B1A55" stroke-width="4"/>
+            <circle cx="75" cy="102" r="28" fill="#FF7AB6" stroke="#0B1A55" stroke-width="4"/><circle cx="44" cy="54" r="6" fill="#fff" opacity=".6"/><circle cx="66" cy="92" r="7" fill="#fff" opacity=".6"/><circle cx="90" cy="50" r="6" fill="#fff" opacity=".6"/>
+          </svg>
+          <h3>Sweet towers</h3>
+          <p>A colourful mix of familiar sweets in an eye-catching tower. Customers grab a little something on the way out.</p>
+        </article>
+        <article class="t-panel t-toy">
+          <svg class="art" viewBox="0 0 150 150" aria-hidden="true">
+            <path d="M75 22a46 46 0 0 1 46 46H29a46 46 0 0 1 46-46z" fill="#FFC93C" stroke="#0B1A55" stroke-width="4"/>
+            <path d="M29 68h92a46 46 0 0 1-92 0z" fill="#fff" stroke="#0B1A55" stroke-width="4"/>
+            <path d="m75 84 6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#E5372B" stroke="#0B1A55" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <h3>Sweet toys &amp; toy towers</h3>
+          <p>Capsule toys and sweet-and-toy combos. Something a bit different that keeps families and kids coming back to have another go.</p>
+        </article>
+        <article class="t-panel t-dog">
+          <svg class="art" viewBox="0 0 150 150" aria-hidden="true">
+            <g fill="#FFC93C" stroke="#0B1A55" stroke-width="4"><ellipse cx="75" cy="96" rx="30" ry="25"/><ellipse cx="38" cy="62" rx="13" ry="16"/><ellipse cx="62" cy="40" rx="13" ry="16"/><ellipse cx="88" cy="40" rx="13" ry="16"/><ellipse cx="112" cy="62" rx="13" ry="16"/></g>
+          </svg>
+          <h3>Fitzy's Doggy Treats</h3>
+          <p>A tasty treat for visiting dogs, in an easy-to-use tower. Made for dog-friendly pubs and cafés.</p>
+          <span class="price"><b>£1</b> a tub</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-title">How it works</h2>
+        <p>You don't buy anything and you don't run anything. You just give us a corner.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Ring or text Paul</h3><p>Tell him about your venue and which towers you fancy. He'll pop round for a look if it helps.</p></li>
+        <li><h3>We install it for free</h3><p>Paul brings the tower, sets it up and fills it. There's no charge to you for installation.</p></li>
+        <li><h3>We restock, you get paid</h3><p>We top the tower up every fortnight, and you're paid commission every two weeks.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dogs" aria-labelledby="dogs-title">
+    <div class="wrap">
+      <div>
+        <h2 id="dogs-title">Dogs welcome. Treats too.</h2>
+        <p>If your pub or café is dog friendly, a Fitzy's Doggy Treats tower gives four-legged regulars something to look forward to, and gives their owners one more reason to stop by.</p>
+        <span class="price"><b>£1</b> a tub</span>
+      </div>
+      <div class="dog-stack">
+        <figure><img src="img/dog-maltese.jpg" alt="A small white dog wearing a colourful tie" width="433" height="405" loading="lazy"></figure>
+        <figure><img src="img/dog-poodle.jpg" alt="A curly apricot dog wearing a flowery tie" width="360" height="395" loading="lazy"></figure>
+        <figure><img src="img/dog-yorkie.jpg" alt="A happy terrier wearing a bright blue bow tie" width="500" height="420" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="gallery-title">Out and about</h2>
+        <p>Our towers and treats on show at a summer event.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="img/event-stand-1.jpg" alt="Fitzy's stand on a sunny field, with two vending towers either side of a table of doggy treat tubs and posters" width="490" height="403" loading="lazy"><figcaption>Two towers and the doggy treats table</figcaption></figure>
+        <figure><img src="img/event-stand-2.jpg" alt="Another view of the Fitzy's stand under a green gazebo, with towers and treat displays" width="490" height="403" loading="lazy"><figcaption>Set up and ready for visitors</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="areas" id="areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div>
+        <div class="sec-head" style="margin-bottom:1.6rem">
+          <h2 id="areas-title">Where we cover</h2>
+          <p>We work with businesses across these areas of East Lancashire.</p>
+        </div>
+        <ul class="chips">
+          <li>Hyndburn</li><li>Blackburn</li><li>Darwen</li><li>Rawtenstall</li>
+        </ul>
+        <p class="aside">Just outside these areas? Give Paul a ring and ask.</p>
+      </div>
+      <div>
+        <h3>Good fits for a tower</h3>
+        <ul class="chips venues">
+          <li>Pubs and bars</li><li>Cafés</li><li>Convenience shops</li><li>Takeaways</li><li>Barbers and salons</li><li>Garages and car washes</li><li>Waiting rooms</li><li>Clubs and leisure centres</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="faq-title">Questions businesses ask</h2></div>
+      <div class="faq">
+        <details><summary>Does it cost me anything?</summary><p>No. Installation is free, and we supply and restock the treats. Your venue earns commission on what's sold.</p></details>
+        <details><summary>Who keeps it stocked?</summary><p>We do. Paul restocks every tower fortnightly, so you never have to order or fill anything.</p></details>
+        <details><summary>How and when do I get paid?</summary><p>Commission is paid every two weeks. Paul will talk you through the rates when you speak to him.</p></details>
+        <details><summary>How much room does a tower need?</summary><p>Very little. Each tower stands on a single pole with a round base, so it fits in a corner, by the till or next to the door.</p></details>
+        <details><summary>Can I have more than one type?</summary><p>Yes. Lots of venues pair a sweet tower with a toy tower, and dog-friendly places add Fitzy's Doggy Treats.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="call" id="contact" aria-labelledby="call-title">
+    <div class="wrap">
+      <h2 id="call-title">Let's add a little treat to your business.</h2>
+      <p>Want to find out more or book a free installation? Ask for Paul.</p>
+      <a class="big-number" href="tel:07950589151" aria-label="Call Paul on 07950 589151">07950 589151</a>
+      <div class="ctas">
+        <a class="btn btn-sun" href="sms:07950589151?&body=Hi%20Paul%2C%20I'd%20like%20to%20know%20more%20about%20a%20free%20treat%20tower%20for%20my%20business.">Send Paul a text</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Fitzy's Sweet &amp; Treat Towers</strong><br>Serving Hyndburn, Blackburn, Darwen and Rawtenstall</p>
+    <p>Call or text Paul: <a href="tel:07950589151">07950 589151</a></p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-sun" href="tel:07950589151">Call Paul</a>
+  <a class="btn btn-line" href="sms:07950589151?&body=Hi%20Paul%2C%20I'd%20like%20to%20know%20more%20about%20a%20free%20treat%20tower%20for%20my%20business.">Text Paul</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+(function(){
+  var dial = document.getElementById('dial');
+  var drop = document.getElementById('drop');
+  var colours = ['#FFC93C','#E5372B','#2E5BFF','#FF7AB6','#3BC47A','#FF8A1F'];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGsap = typeof window.gsap !== 'undefined';
+
+  // One orchestrated moment: the tower fills up on load.
+  if (hasGsap && !reduce) {
+    var caps = gsap.utils.toArray('#caps .cap');
+    var tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    tl.from('.hero h1', { y: 28, opacity: 0, duration: .6 })
+      .from('.hero .lede, .hero .ctas, .hero .note', { y: 18, opacity: 0, duration: .5, stagger: .08 }, '-=.3')
+      .from(caps, { y: -360, duration: .7, ease: 'bounce.out', stagger: { each: .025, from: 'start' } }, .15)
+      .from('.sticker', { scale: 0, rotation: -60, duration: .6, ease: 'back.out(2)' }, '-=.3');
+  }
+
+  // User-triggered: turning the dial drops a treat into the chute.
+  var turning = false;
+  function turn(){
+    if (turning) return;
+    turning = true;
+    drop.querySelector('circle').setAttribute('fill', colours[Math.floor(Math.random()*colours.length)]);
+    if (hasGsap && !reduce) {
+      gsap.timeline({ onComplete: function(){ turning = false; } })
+        .to('#dial-handle', { rotation: '+=180', svgOrigin: '136 442', duration: .5, ease: 'back.out(1.6)' })
+        .fromTo(drop, { opacity: 1, y: -14 }, { y: 12, duration: .45, ease: 'bounce.out' })
+        .to(drop, { opacity: 0, duration: .4, delay: .9 });
+    } else {
+      drop.setAttribute('opacity', '1');
+      setTimeout(function(){ drop.setAttribute('opacity','0'); turning = false; }, 1200);
+    }
+  }
+  dial.addEventListener('click', turn);
+  dial.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); } });
+})();
+</script>
+</body>
+</html>
